@@ -1,0 +1,173 @@
+
+/* Global styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f4f6fb;
+    color: #202638;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* Navbar */
+
+.navbar-brand {
+    font-size: 23px;
+    letter-spacing: 0.5px;
+}
+
+.nav-link {
+    margin-left: 12px;
+}
+
+/* Hero section */
+
+.hero {
+    background: linear-gradient(120deg, #182848, #4b6cb7);
+    color: white;
+    padding: 70px 25px !important;
+}
+
+.hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+}
+
+.hero p {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Cards */
+
+.card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+.feature-card {
+    min-height: 210px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Forms */
+
+.form-card {
+    max-width: 520px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.form-card.wide {
+    max-width: 760px;
+}
+
+.form-control,
+.form-select {
+    padding: 11px;
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #4b6cb7;
+    box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.15);
+}
+
+/* Buttons */
+
+.btn {
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: #3156a5;
+    border-color: #3156a5;
+}
+
+.btn-primary:hover {
+    background: #203d7d;
+}
+
+/* Score */
+
+.score {
+    font-size: 65px;
+    font-weight: 800;
+    color: #3156a5;
+    margin: 15px 0;
+}
+
+.score small {
+    font-size: 20px;
+    color: #777;
+}
+
+/* Dashboard */
+
+.dashboard-header {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* Interview */
+
+.answer-box {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Footer */
+
+footer {
+    color: #777;
+    margin-top: 50px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero {
+        padding: 40px 15px !important;
+    }
+
+    .form-card {
+        margin: 10px auto;
+        padding: 20px;
+    }
+
+    .history-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}

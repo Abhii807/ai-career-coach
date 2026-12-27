@@ -1,0 +1,64 @@
+
+{% extends "base.html" %}
+
+{% block title %}Mock Interview{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h2>AI Mock Interview</h2>
+
+    <p>Prepare for your dream job with AI.</p>
+
+    <form method="POST" action="/interview">
+
+        <label class="form-label">
+            Select Job Role
+        </label>
+
+        <input
+            type="text"
+            name="role"
+            class="form-control mb-3"
+            placeholder="Example: Python Developer"
+            required
+        >
+
+        <label class="form-label">
+            Experience Level
+        </label>
+
+        <select name="level" class="form-select mb-3">
+
+            <option>Entry level</option>
+
+            <option>Intermediate</option>
+
+            <option>Experienced</option>
+
+        </select>
+
+        <label class="form-label">
+            Interview Type
+        </label>
+
+        <select name="kind" class="form-select mb-3">
+
+            <option>Mixed</option>
+
+            <option>Technical</option>
+
+            <option>HR</option>
+
+        </select>
+
+        <button class="btn btn-primary w-100">
+            Generate Questions
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,95 @@
+
+{% extends "base.html" %}
+
+{% block title %}Interview Result{% endblock %}
+
+{% block content %}
+
+<h2>Interview Performance Report</h2>
+
+<h4>Job Role: {{ role }}</h4>
+
+<div class="card p-4 text-center mt-4">
+
+    <h4>Overall Interview Score</h4>
+
+    <div class="score">
+        {{ evaluation.score }}
+        <small>/100</small>
+    </div>
+
+    <p>{{ evaluation.overall_feedback }}</p>
+
+</div>
+
+<div class="row mt-4 g-3">
+
+    <div class="col-md-6">
+
+        <div class="card p-4 h-100">
+
+            <h4>Strengths</h4>
+
+            <ul>
+
+                {% for item in evaluation.strengths %}
+
+                    <li>{{ item }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card p-4 h-100">
+
+            <h4>Areas to Improve</h4>
+
+            <ul>
+
+                {% for item in evaluation.improvements %}
+
+                    <li>{{ item }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<h3 class="mt-5">Answer-wise Feedback</h3>
+
+{% for answer in evaluation.answers %}
+
+    <div class="card p-3 mt-3">
+
+        <h5>{{ loop.index }}. {{ answer.question }}</h5>
+
+        <h6 class="text-primary">
+            Score: {{ answer.score }}/10
+        </h6>
+
+        <p>{{ answer.feedback }}</p>
+
+    </div>
+
+{% endfor %}
+
+<a href="/interview" class="btn btn-primary mt-4">
+    Practice Again
+</a>
+
+<a href="/dashboard" class="btn btn-outline-secondary mt-4">
+    Dashboard
+</a>
+
+{% endblock %}

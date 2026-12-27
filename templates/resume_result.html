@@ -1,0 +1,120 @@
+
+{% extends "base.html" %}
+
+{% block title %}Resume Result{% endblock %}
+
+{% block content %}
+
+<h2>Resume Analysis Report</h2>
+
+<p>File: {{ filename }}</p>
+
+<div class="card p-4 text-center mt-4">
+
+    <h4>Resume Score</h4>
+
+    <div class="score">
+
+        {{ result.score }}
+
+        <small>/100</small>
+
+    </div>
+
+    <p>{{ result.summary }}</p>
+
+</div>
+
+{% if result.job_match is not none %}
+
+<div class="card p-3 mt-3">
+
+    <h4>Job Match Score</h4>
+
+    <h2>{{ result.job_match }}/100</h2>
+
+</div>
+
+{% endif %}
+
+<div class="row g-3 mt-3">
+
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+
+            <h4>Skills Found</h4>
+
+            <ul>
+                {% for skill in result.skills %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+
+            <h4>Missing Skills</h4>
+
+            <ul>
+                {% for skill in result.missing_skills %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+
+            <h4>Strengths</h4>
+
+            <ul>
+                {% for item in result.strengths %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+
+            <h4>Improvements</h4>
+
+            <ul>
+                {% for item in result.improvements %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+    </div>
+
+</div>
+
+<div class="card p-4 mt-3">
+
+    <h4>ATS Tips</h4>
+
+    <ul>
+        {% for tip in result.ats_tips %}
+            <li>{{ tip }}</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+<a href="/resume" class="btn btn-primary mt-4">
+    Analyze Another Resume
+</a>
+
+<a href="/dashboard" class="btn btn-outline-secondary mt-4">
+    Dashboard
+</a>
+
+{% endblock %}

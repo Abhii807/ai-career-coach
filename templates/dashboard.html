@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-header">
+
+    <h2>Welcome, {{ session.get('name') }}!</h2>
+
+    <p>Welcome to your AI Career Preparation Dashboard.</p>
+
+</div>
+
+<div class="row g-4 mt-3">
+
+    <div class="col-md-6">
+
+        <div class="card feature-card p-4">
+
+            <h3>Resume Analyzer</h3>
+
+            <p>Analyze your resume using AI.</p>
+
+            <a href="/resume" class="btn btn-primary">
+                Upload Resume
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card feature-card p-4">
+
+            <h3>Mock Interview</h3>
+
+            <p>Practice job interview questions.</p>
+
+            <a href="/interview" class="btn btn-primary">
+                Start Interview
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+
+<h3>Recent Resume Analysis</h3>
+
+<div class="card p-3 mt-3">
+
+    {% for resume in resumes %}
+
+        <div class="history-item">
+
+            <strong>{{ resume.filename }}</strong>
+
+            <span class="badge bg-success">
+                Score: {{ resume.analysis.score }}/100
+            </span>
+
+        </div>
+
+    {% else %}
+
+        <p>No resume analysis available yet.</p>
+
+    {% endfor %}
+
+</div>
+
+<h3 class="mt-5">Recent Interviews</h3>
+
+<div class="card p-3 mt-3">
+
+    {% for interview in interviews %}
+
+        <div class="history-item">
+
+            <strong>{{ interview.role }}</strong>
+
+            {% if interview.evaluation %}
+
+                <span class="badge bg-success">
+                    {{ interview.evaluation.score }}/100
+                </span>
+
+            {% else %}
+
+                <span class="badge bg-warning text-dark">
+                    Pending
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    {% else %}
+
+        <p>No interview history available.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

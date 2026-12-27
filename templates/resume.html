@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block title %}Resume Analyzer{% endblock %}
+
+{% block content %}
+
+<div class="form-card wide">
+
+    <h2>AI Resume Analyzer</h2>
+
+    <p>
+        Upload your resume and let AI analyze
+        your skills and qualifications.
+    </p>
+
+    <form method="POST"
+          action="/resume"
+          enctype="multipart/form-data">
+
+        <label class="form-label">
+            Upload Resume (PDF)
+        </label>
+
+        <input
+            type="file"
+            name="resume"
+            class="form-control mb-3"
+            accept=".pdf,application/pdf"
+            required
+        >
+
+        <label class="form-label">
+            Target Job Description (Optional)
+        </label>
+
+        <textarea
+            name="job_description"
+            class="form-control mb-3"
+            rows="6"
+            placeholder="Paste the job description here..."
+        ></textarea>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Analyze My Resume
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

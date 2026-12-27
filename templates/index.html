@@ -1,0 +1,73 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home - AI Career Coach{% endblock %}
+
+{% block content %}
+
+<section class="hero text-center p-5 rounded-4">
+
+    <h1>AI Mock Interview & Resume Analyzer</h1>
+
+    <p class="lead mt-3">
+        Prepare for your dream job with Artificial Intelligence.
+    </p>
+
+    <p>
+        Analyze your resume, practice interviews
+        and improve your career skills.
+    </p>
+
+    <a href="/register" class="btn btn-light btn-lg mt-3">
+        Get Started
+    </a>
+
+    <a href="/login" class="btn btn-outline-light btn-lg mt-3">
+        Login
+    </a>
+
+</section>
+
+<div class="row g-4 mt-4">
+
+    <div class="col-md-6">
+
+        <div class="card feature-card p-4">
+
+            <h3>Resume Analyzer</h3>
+
+            <p>
+                Upload your resume and get AI-powered
+                suggestions, skills analysis and ATS score.
+            </p>
+
+            <a href="/resume" class="btn btn-primary">
+                Analyze Resume
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card feature-card p-4">
+
+            <h3>AI Mock Interview</h3>
+
+            <p>
+                Practice technical and HR interview questions
+                and receive instant feedback.
+            </p>
+
+            <a href="/interview" class="btn btn-primary">
+                Start Interview
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
